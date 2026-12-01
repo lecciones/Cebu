@@ -1,0 +1,15 @@
+<?php
+require_once __DIR__.'/bootstrap.php'; require_once __DIR__.'/db.php';
+$q=$pdo->query("SELECT w.overall_rating,w.comment,w.created_at,u.full_name FROM website_reviews w JOIN users u ON u.user_id=w.user_id WHERE w.status='approved' ORDER BY w.created_at DESC LIMIT 20");
+$siteReviews=$q->fetchAll();$avg=$pdo->query("SELECT AVG(overall_rating) avg_rating,COUNT(*) total FROM website_reviews WHERE status='approved'")->fetch();
+?>
+<section class="stn-panel trip-builder review-builder website-review-builder"><div class="trip-heading"><span class="eyebrow">SHARE YOUR EXPERIENCE</span><h2>What users say about <em>Smart Tourist Navigator</em></h2><p>Help us improve your Cebu travel experience.</p></div><p class="review-summary"><strong><?= $avg['total']?number_format((float)$avg['avg_rating'],1).'/5':'No ratings yet' ?></strong> · <?= (int)$avg['total'] ?> approved reviews</p>
+<div class="stn-review-controls"><button type="button" data-site-prev aria-label="Previous reviews">‹</button><button type="button" data-site-next aria-label="Next reviews">›</button></div>
+<div class="stn-review-track" data-site-track><?php foreach($siteReviews as $r): ?><article class="stn-review-card"><div class="stn-stars"><?= str_repeat('★',(int)$r['overall_rating']).str_repeat('☆',5-(int)$r['overall_rating']) ?></div><p><?= nl2br(e($r['comment'])) ?></p><strong><?= e($r['full_name']) ?></strong><br><small class="stn-muted"><?= e(date('M j, Y',strtotime($r['created_at']))) ?></small></article><?php endforeach; ?><?php if(!$siteReviews): ?><p class="stn-muted">Approved website feedback will appear here.</p><?php endif; ?></div>
+<?php if(!empty($_SESSION['user'])): ?><form class="stn-form" method="post" action="/Cebu/pages/submit-website-review.php"><h3>Review the website</h3><?= csrf_field() ?>
+<?php foreach(['overall_rating'=>'Overall website experience','navigation_rating'=>'Website navigation','map_rating'=>'GPS and map functionality','ai_rating'=>'AI Tourist Assistant','transport_rating'=>'Transportation service'] as $field=>$label): ?><fieldset class="rating-field"><legend><?= e($label) ?></legend><div class="rating-options" role="radiogroup" aria-label="<?= e($label) ?>"><?php for($i=5;$i>=1;$i--): ?><label class="rating-choice"><input type="radio" name="<?= e($field) ?>" value="<?= $i ?>" required><span aria-hidden="true">★</span><small><?= $i ?></small></label><?php endfor; ?></div></fieldset><?php endforeach; ?>
+<label>Written feedback<textarea name="comment" required minlength="5" maxlength="2000"></textarea></label><button class="stn-btn">Submit website feedback</button></form><?php else: ?><p><a href="/Cebu/pages/login.php">Log in</a> to review this website.</p><?php endif; ?>
+</section>
+<script>
+document.querySelectorAll('[data-site-track]').forEach(t=>{const n=()=>Math.max(260,t.clientWidth*.8);t.parentElement.querySelector('[data-site-prev]')?.addEventListener('click',()=>t.scrollBy({left:-n(),behavior:'smooth'}));t.parentElement.querySelector('[data-site-next]')?.addEventListener('click',()=>t.scrollBy({left:n(),behavior:'smooth'}));});
+</script>
