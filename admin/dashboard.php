@@ -1,0 +1,6 @@
+<?php
+require_once dirname(__DIR__).'/includes/auth.php';require_once dirname(__DIR__).'/includes/db.php';require_admin();
+$counts=[];foreach(['users','destination_reviews','website_reviews','transportation_requests','trip_plans'] as $table){$counts[$table]=(int)$pdo->query("SELECT COUNT(*) FROM `$table`")->fetchColumn();}
+$pageTitle='Administrator Dashboard';require dirname(__DIR__).'/includes/page-shell.php';?>
+<section class="stn-panel"><h1>Administrator dashboard</h1><p class="stn-muted">Restricted management area. Public visitors cannot access these pages.</p><div class="stn-grid"><?php foreach($counts as $label=>$count): ?><article class="stn-panel"><strong><?= e(ucwords(str_replace('_',' ',$label))) ?></strong><h2><?= $count ?></h2></article><?php endforeach; ?></div><div class="stn-grid"><a class="stn-btn" href="/Cebu/admin/users.php">Manage users</a><a class="stn-btn" href="/Cebu/admin/reviews.php?type=destination">Destination reviews</a><a class="stn-btn" href="/Cebu/admin/reviews.php?type=website">Website feedback</a><a class="stn-btn" href="/Cebu/admin/transportation-requests.php">Transportation requests</a><a class="stn-btn stn-btn-secondary" href="/Cebu/pages/profile.php">Back to profile</a></div></section>
+<?php require dirname(__DIR__).'/includes/page-end.php'; ?>

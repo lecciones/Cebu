@@ -1,0 +1,436 @@
+/* ========================================
+   SMART TOURIST NAVIGATOR
+   DESTINATION PAGE STYLES
+   File: assets/css/destination.css
+======================================== */
+
+/* ========================================
+   1. HERO SECTION
+======================================== */
+
+.destination-hero {
+    position: relative;
+    min-height: 85vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    padding: 0 !important; /* Kills the global padding */
+    margin: 0 !important;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.destination-hero .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(9,25,34,0.8) 0%, rgba(9,25,34,0.4) 50%, rgba(9,25,34,0) 100%);
+    z-index: 1;
+}
+
+.destination-hero .hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 900px; 
+    width: 100%;
+    margin: 0 !important; /* Forces to the far left */
+    padding: 80px 9% !important; 
+    text-align: left !important; 
+    display: block !important; 
+}
+
+.destination-hero h1 {
+    font-size: clamp(42px, 5.5vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: #ffffff;
+    font-weight: 800;
+    text-align: left !important; 
+}
+
+.destination-hero h1 em {
+    display: block !important; 
+    font-family: 'Playfair Display', serif;
+    font-style: normal;
+    color: #f4c95d;
+    margin-top: 5px;
+    text-align: left !important;
+}
+
+.destination-hero .hero-content p {
+    max-width: 580px;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    margin-left: 0 !important; 
+    color: #e2e8f0;
+    text-align: left !important;
+}
+
+.destination-hero .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    justify-content: flex-start !important; 
+}
+
+.destination-hero .button {
+    padding: 14px 28px;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.destination-hero .button-gold {
+    background: #f4c95d;
+    color: #102f40;
+    border: none;
+}
+
+.destination-hero .button-gold:hover {
+    background: #ffdc7a;
+    transform: translateY(-2px);
+}
+
+.destination-hero .button-glass {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+}
+
+.destination-hero .button-glass:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.destination-hero .hero-footnote {
+    color: #94a3b8;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left !important;
+    justify-content: flex-start !important;
+}
+
+
+.destination-hero .hero-caption {
+    position: absolute;
+    z-index: 10;
+    bottom: 30px; /* Moves it down into the wave */
+    left: 9%;
+    right: 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    pointer-events: none;
+}
+
+/* Wave */
+.destination-hero .hero-wave {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ========================================
+   2. PAGE LAYOUT & MAP
+======================================== */
+
+.destination-grid-section {
+    padding-top: 65px;
+    padding-bottom: 80px;
+}
+
+.destination-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 32px;
+    align-items: start;
+    margin-top: 25px;
+}
+
+.map-wrapper {
+    position: relative;
+    width: 100%;
+    height: 580px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background-color: #f0f4f8;
+    box-shadow: var(--shadow-md);
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.custom-marker {
+    width: 14px;
+    height: 14px;
+    background-color: var(--blue);
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.marker-label {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+    background: rgba(255,255,255,0.95);
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* ========================================
+   3. ROUTES PANEL & PILLS
+======================================== */
+
+.routes-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.routes-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.route-group-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--blue);
+}
+
+.pills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.pill:hover,
+.pill.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,119,182,0.2);
+}
+
+.pill:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   4. ROUTE INFO & LEGEND
+======================================== */
+
+.route-info {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+}
+
+.route-info h3 {
+    font-size: 17px;
+    margin: 0 0 8px;
+    color: var(--navy);
+}
+
+.route-info p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 14px;
+    line-height: 1.6;
+}
+
+.google-maps-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    background: var(--blue);
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.google-maps-button:hover {
+    background: var(--navy);
+    transform: translateY(-2px);
+}
+
+.route-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.legend-line {
+    display: inline-block;
+    width: 24px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+.legend-line.road {
+    background: var(--blue);
+}
+
+.legend-line.ferry {
+    background: repeating-linear-gradient(90deg, var(--gold), var(--gold) 6px, transparent 6px, transparent 12px);
+    height: 4px;
+}
+
+/* ========================================
+   5. BOTTOM BUTTON
+======================================== */
+
+.browse-destinations-wrap {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+}
+
+.browse-destinations {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 11px 22px;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+/* ========================================
+   6. RESPONSIVE
+======================================== */
+
+@media (max-width: 992px) {
+    .destination-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    .map-wrapper {
+        height: 500px;
+    }
+    .routes-panel {
+        width: 100%;
+    }
+}
+
+@media (max-width: 800px) {
+    .destination-hero {
+        padding: 100px 5% 120px;
+    }
+    .destination-hero .hero-caption {
+        bottom: 40px;
+    }
+    .map-wrapper {
+        height: 420px;
+    }
+}
+
+@media (max-width: 560px) {
+    .destination-hero {
+        padding: 80px 5% 100px;
+    }
+    .destination-hero h1 {
+        font-size: 36px;
+    }
+    .destination-hero .hero-caption {
+        bottom: 30px;
+        font-size: 9px;
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-start;
+    }
+    .map-wrapper {
+        height: 350px;
+    }
+    .pill {
+        font-size: 10px;
+        padding: 7px 12px;
+    }
+    .browse-destinations {
+        width: auto;
+        max-width: 100%;
+        padding: 10px 18px;
+        font-size: 10px;
+    }
+}
+
+/* Site-wide typography: replace decorative italic emphasis with a consistent upright serif */
+em {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-style: normal !important;
+}

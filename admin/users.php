@@ -1,0 +1,6 @@
+<?php
+require_once dirname(__DIR__).'/includes/auth.php';require_once dirname(__DIR__).'/includes/db.php';require_admin();
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$id=(int)($_POST['user_id']??0);if($id!==current_user()['user_id']){$q=$pdo->prepare("UPDATE users SET is_active=IF(is_active=1,0,1) WHERE user_id=? AND role='tourist'");$q->execute([$id]);}redirect_to('/Cebu/admin/users.php');}
+$users=$pdo->query('SELECT user_id,username,email,full_name,is_active,created_at FROM users WHERE role="tourist" ORDER BY created_at DESC')->fetchAll();$pageTitle='Manage Tourists';require dirname(__DIR__).'/includes/page-shell.php';?>
+<section class="stn-panel"><h1>Tourist accounts</h1><div class="stn-table-wrap"><table class="stn-table"><tr><th>Name</th><th>Username</th><th>Email</th><th>Joined</th><th>Access</th></tr><?php foreach($users as $u): ?><tr><td><?= e($u['full_name']) ?></td><td><?= e($u['username']) ?></td><td><?= e($u['email']) ?></td><td><?= e($u['created_at']) ?></td><td><?= $u['is_active']?'Active':'Disabled' ?><form method="post"><?= csrf_field() ?><input type="hidden" name="user_id" value="<?= (int)$u['user_id'] ?>"><button class="stn-btn stn-btn-secondary"><?= $u['is_active']?'Disable':'Enable' ?></button></form></td></tr><?php endforeach; ?></table></div></section>
+<?php require dirname(__DIR__).'/includes/page-end.php'; ?>
