@@ -1,0 +1,8 @@
+# Local credentials
+private-config.php
+.env
+.env.*
+# User uploads
+uploads/
+# Runtime logs
+*.log

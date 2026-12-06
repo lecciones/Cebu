@@ -1,0 +1,364 @@
+/* ========================================
+   SMART TOURIST NAVIGATOR
+   DESTINATION PAGE STYLES
+   File: assets/css/destination.css
+======================================== */
+
+/* ========================================
+   1. HERO SECTION (Matches Detail Pages)
+======================================== */
+
+.destination-hero {
+    position: relative;
+    height: 600px;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+/* Center the content vertically just like the detail pages */
+.destination-hero .hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 800px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Ensure text styles match */
+.destination-hero h1 {
+    font-size: clamp(42px, 5vw, 64px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.destination-hero h1 em {
+    display: inline-block;
+    margin-top: 6px;
+}
+
+.destination-hero .hero-content p {
+    max-width: 580px;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.destination-hero .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.destination-hero .hero-footnote {
+    margin-top: 20px;
+}
+
+/* Position the caption so it sits just above the wave */
+.destination-hero .hero-caption {
+    position: absolute;
+    z-index: 6;
+    bottom: 80px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 9%;
+    pointer-events: none;
+}
+
+/* NOTE: We do NOT override .hero-wave or .wave-svg here. 
+   We let style.css handle the wave animation and white color perfectly. */
+
+
+/* ========================================
+   2. PAGE LAYOUT & MAP
+======================================== */
+
+.destination-grid-section {
+    padding-top: 65px;
+    padding-bottom: 80px;
+}
+
+.destination-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 32px;
+    align-items: start;
+    margin-top: 25px;
+}
+
+.map-wrapper {
+    position: relative;
+    width: 100%;
+    height: 580px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background-color: #f0f4f8;
+    box-shadow: var(--shadow-md);
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Leaflet Markers */
+.custom-marker {
+    width: 14px;
+    height: 14px;
+    background-color: var(--blue);
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.marker-label {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+    background: rgba(255,255,255,0.95);
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+
+/* ========================================
+   3. ROUTES PANEL & PILLS
+======================================== */
+
+.routes-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.routes-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.route-group-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--blue);
+}
+
+.pills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.pill:hover,
+.pill.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,119,182,0.2);
+}
+
+.pill:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   4. ROUTE INFO & LEGEND
+======================================== */
+
+.route-info {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+}
+
+.route-info h3 {
+    font-size: 17px;
+    margin: 0 0 8px;
+    color: var(--navy);
+}
+
+.route-info p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 14px;
+    line-height: 1.6;
+}
+
+.google-maps-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    background: var(--blue);
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.google-maps-button:hover {
+    background: var(--navy);
+    transform: translateY(-2px);
+}
+
+.route-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.legend-line {
+    display: inline-block;
+    width: 24px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+.legend-line.road {
+    background: var(--blue);
+}
+
+.legend-line.ferry {
+    background: repeating-linear-gradient(90deg, var(--gold), var(--gold) 6px, transparent 6px, transparent 12px);
+    height: 4px;
+}
+
+
+/* ========================================
+   5. BOTTOM BUTTON
+======================================== */
+
+.browse-destinations-wrap {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+}
+
+.browse-destinations {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 11px 22px;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+
+/* ========================================
+   6. RESPONSIVE
+======================================== */
+
+@media (max-width: 992px) {
+    .destination-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    .map-wrapper {
+        height: 500px;
+    }
+    .routes-panel {
+        width: 100%;
+    }
+}
+
+@media (max-width: 800px) {
+    .destination-hero {
+        height: 550px;
+        min-height: 550px;
+    }
+    .destination-hero .hero-caption {
+        bottom: 70px;
+    }
+    .map-wrapper {
+        height: 420px;
+    }
+}
+
+@media (max-width: 560px) {
+    .destination-hero {
+        height: 580px;
+        min-height: 580px;
+    }
+    .destination-hero h1 {
+        font-size: 36px;
+    }
+    .destination-hero .hero-caption {
+        bottom: 60px;
+        font-size: 9px;
+    }
+    .map-wrapper {
+        height: 350px;
+    }
+    .pill {
+        font-size: 10px;
+        padding: 7px 12px;
+    }
+    .browse-destinations {
+        width: auto;
+        max-width: 100%;
+        padding: 10px 18px;
+        font-size: 10px;
+    }
+}
+
+/* Site-wide typography: replace decorative italic emphasis with a consistent upright serif */
+em {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-style: normal !important;
+}

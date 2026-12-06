@@ -1,0 +1,22 @@
+<?php
+require_once dirname(__DIR__).'/includes/auth.php';require_once dirname(__DIR__).'/includes/db.php';require_login();
+$tripId=(int)($_GET['id']??$_POST['trip_id']??0);$q=$pdo->prepare('SELECT * FROM trip_plans WHERE trip_id=? AND user_id=?');$q->execute([$tripId,current_user()['user_id']]);$trip=$q->fetch();if(!$trip){http_response_code(404);exit('Trip not found.');}
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();
+ if(isset($_POST['delete_activity'])){$activityId=(int)$_POST['delete_activity'];$q=$pdo->prepare('DELETE a FROM trip_activities a JOIN trip_plan_destinations d ON d.trip_destination_id=a.trip_destination_id WHERE a.activity_id=? AND d.trip_id=?');$q->execute([$activityId,$tripId]);flash('success','Activity removed.');redirect_to('/Cebu/pages/trip-activities.php?id='.$tripId);}
+ $rowId=(int)($_POST['trip_destination_id']??0);$planned=$_POST['planned_time']??'';$activity=trim($_POST['activity_name']??'');$activityTime=$_POST['activity_time']??'';$notes=trim($_POST['notes']??'');
+ $q=$pdo->prepare('SELECT trip_destination_id FROM trip_plan_destinations WHERE trip_destination_id=? AND trip_id=?');$q->execute([$rowId,$tripId]);
+ if(!$q->fetch()){flash('error','Choose a destination in this trip.');redirect_to('/Cebu/pages/trip-activities.php?id='.$tripId);}
+ if($planned!==''&&!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/',$planned))$planned='';
+ $q=$pdo->prepare('UPDATE trip_plan_destinations SET planned_time=? WHERE trip_destination_id=? AND trip_id=?');$q->execute([$planned!==''?$planned.':00':null,$rowId,$tripId]);
+ if($activity!==''){if(mb_strlen($activity)>180||mb_strlen($notes)>1000){flash('error','Activity or notes are too long.');redirect_to('/Cebu/pages/trip-activities.php?id='.$tripId);}if($activityTime!==''&&!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/',$activityTime))$activityTime=null;$q=$pdo->prepare('INSERT INTO trip_activities(trip_destination_id,activity_name,activity_time,notes) VALUES(?,?,?,?)');$q->execute([$rowId,$activity,$activityTime!==''?$activityTime.':00':null,$notes]);}
+ flash('success','Itinerary details saved.');redirect_to('/Cebu/pages/trip-activities.php?id='.$tripId);
+}
+$q=$pdo->prepare('SELECT tpd.trip_destination_id,tpd.day_number,tpd.planned_time,d.name FROM trip_plan_destinations tpd JOIN destinations d ON d.destination_id=tpd.destination_id WHERE tpd.trip_id=? ORDER BY tpd.day_number,tpd.visit_order');$q->execute([$tripId]);$stops=$q->fetchAll();
+$pageTitle='Trip Activities';require dirname(__DIR__).'/includes/page-shell.php';?>
+<section class="stn-panel"><h1>Activities — <?= e($trip['trip_name']) ?></h1><p class="stn-muted">Add planned visit times and multiple activities for each destination.</p>
+<form class="stn-form" method="post"><?= csrf_field() ?><input type="hidden" name="trip_id" value="<?= $tripId ?>">
+<label>Destination in this trip<select name="trip_destination_id" required><?php foreach($stops as $stop): ?><option value="<?= (int)$stop['trip_destination_id'] ?>">Day <?= (int)$stop['day_number'] ?> — <?= e($stop['name']) ?></option><?php endforeach; ?></select></label>
+<label>Planned visit time<input type="time" name="planned_time"></label><label>Activity name<input name="activity_name" maxlength="180" placeholder="Optional activity to add"></label><label>Activity time<input type="time" name="activity_time"></label><label>Notes<textarea name="notes" maxlength="1000"></textarea></label><button class="stn-btn">Save itinerary details</button></form>
+</section>
+<?php foreach($stops as $stop): ?><section class="stn-panel"><h2>Day <?= (int)$stop['day_number'] ?> — <?= e($stop['name']) ?><?= $stop['planned_time']?' · '.e(substr($stop['planned_time'],0,5)):'' ?></h2><?php $q=$pdo->prepare('SELECT * FROM trip_activities WHERE trip_destination_id=? ORDER BY activity_time,activity_id');$q->execute([$stop['trip_destination_id']]);$activities=$q->fetchAll();if(!$activities): ?><p class="stn-muted">No activities added yet.</p><?php else: foreach($activities as $a): ?><p><strong><?= e($a['activity_name']) ?></strong> <?= $a['activity_time']?e(substr($a['activity_time'],0,5)):'' ?><br><?= e($a['notes']) ?> <form method="post" style="display:inline"><?= csrf_field() ?><input type="hidden" name="trip_id" value="<?= $tripId ?>"><button class="stn-btn stn-btn-secondary" name="delete_activity" value="<?= (int)$a['activity_id'] ?>">Remove</button></form></p><?php endforeach;endif; ?></section><?php endforeach; ?>
+<?php require dirname(__DIR__).'/includes/page-end.php'; ?>
